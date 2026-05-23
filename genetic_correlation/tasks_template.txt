@@ -1,0 +1,299 @@
+#############
+#   LOCAL   #
+#############
+
+# MUNGE SUMSTATS
+
+sudo docker run -it \
+    -v /volatile/home/jd276507/Documents/analysis/results:/app/results \
+    ldsc \
+    python munge_sumstats.py \
+    --sumstats /app/results/META_GWAS_sumstats/22564402/daner_bip_pgc3_nm_noukbiobank \
+    --signed-sumstats OR,1 \
+    --a1 A1 \
+    --a2 A2 \
+    --p P \
+    --N-cas-col Nca \
+    --N-con-col Nco \
+    --out /app/results/META_GWAS_sumstats/22564402/daner_bip_pgc3_nm_noukbiobank_munged \
+    --chunksize 500000
+
+sudo docker run -it \
+    -v /volatile/home/jd276507/Documents/analysis/results:/app/results \
+    ldsc \
+    python munge_sumstats.py \
+    --sumstats /app/results/META_GWAS_sumstats/grove2019_asd/iPSYCH-PGC_ASD_Nov2017.gz \
+    --merge-alleles /app/results/META_GWAS_sumstats/w_hm3.snplist \
+    --signed-sumstats OR,1 \
+    --a1 A1 \
+    --a2 A2 \
+    --p P \
+    --N 46000 \
+    --out /app/results/META_GWAS_sumstats/grove2019_asd/grove2019_asd_munged \
+    --chunksize 500000
+
+sudo docker run -it \
+    -v /volatile/home/jd276507/Documents/analysis/results:/app/results \
+    ldsc \
+    python munge_sumstats.py \
+    --sumstats /app/results/META_GWAS_sumstats/14672085/daner_pgc_mdd_meta_w2_no23andMe_rmUKBB.gz \
+    --merge-alleles /app/results/META_GWAS_sumstats/w_hm3.snplist \
+    --signed-sumstats OR,1 \
+    --a1 A1 \
+    --a2 A2 \
+    --p P \
+    --N-cas-col Nca \
+    --N-con-col Nco \
+    --out /app/results/META_GWAS_sumstats/14672085/daner_pgc_mdd_meta_w2_no23andMe_rmUKBB_munged \
+    --chunksize 500000
+
+sudo docker run -it \
+    -v /volatile/home/jd276507/Documents/analysis/results:/app/results \
+    ldsc \
+    python munge_sumstats.py \
+    --sumstats /app/results/META_GWAS_sumstats/pardinas2018_scz/CLOZUK_PGC2noclo.METAL.assoc.dosage.fix \
+    --merge-alleles /app/results/META_GWAS_sumstats/w_hm3.snplist \
+    --signed-sumstats OR,1 \
+    --a1 A1 \
+    --a2 A2 \
+    --p P \
+    --N 35802 \
+    --out /app/results/META_GWAS_sumstats/pardinas2018_scz/pardinas2018_scz_munged \
+    --chunksize 500000
+
+sudo docker run -it \
+    -v /volatile/home/jd276507/Documents/analysis/results:/app/results \
+    ldsc \
+    python munge_sumstats.py \
+    --sumstats /app/results/META_GWAS_sumstats/kunkle2019_alzheimer/Kunkle_etal_Stage1_results.txt \
+    --merge-alleles /app/results/META_GWAS_sumstats/w_hm3.snplist \
+    --a1 Effect_allele \
+    --a2 Non_Effect_allele \
+    --p Pvalue \
+    --N 64000 \
+    --out /app/results/META_GWAS_sumstats/kunkle2019_alzheimer/kunkle2019_alzheimer_munged \
+    --chunksize 500000
+
+sudo docker run -it \
+    -v /volatile/home/jd276507/Documents/analysis/results:/app/results \
+    ldsc \
+    python munge_sumstats.py \
+    --sumstats /app/results/META_GWAS_sumstats/cdg2019_cross/pgc_cdg2_meta_no23andMe_oct2019_v2.txt.daner.txt \
+    --merge-alleles /app/results/META_GWAS_sumstats/w_hm3.snplist \
+    --a1 ALT \
+    --a2 REF \
+    --p PVAL \
+    --snp ID \
+    --N 725000 \
+    --out /app/results/META_GWAS_sumstats/cdg2019_cross/cdg2019_cross_munged \
+    --chunksize 500000
+
+sudo docker run -it \
+    -v /volatile/home/jd276507/Documents/analysis/results:/app/results \
+    ldsc \
+    python munge_sumstats.py \
+    --sumstats /app/results/META_GWAS_sumstats/pgc2026_pfactor/PFactor_2025.tsv \
+    --merge-alleles /app/results/META_GWAS_sumstats/w_hm3.snplist \
+    --a1 A1 \
+    --a2 A2 \
+    --p P \
+    --N 2162000 \
+    --out /app/results/META_GWAS_sumstats/pgc2026_pfactor/pgc2026_pfactor_munged \
+    --chunksize 500000
+
+sudo docker run -it \
+    -v /volatile/home/jd276507/Documents/analysis/results:/app/results \
+    ldsc \
+    python munge_sumstats.py \
+    --sumstats /app/results/META_GWAS_sumstats/mullins2021_bip1/pgc-bip2021-BDI_clean.vcf.tsv \
+    --merge-alleles /app/results/META_GWAS_sumstats/w_hm3.snplist \
+    --a1 A1 \
+    --a2 A2 \
+    --snp ID \
+    --p PVAL \
+    --N-cas-col NCAS \
+    --N-con-col NCON \
+    --out /app/results/META_GWAS_sumstats/mullins2021_bip1/mullins2021_bip1_munged \
+    --chunksize 500000
+
+sudo docker run -it \
+    -v /volatile/home/jd276507/Documents/analysis/results:/app/results \
+    ldsc \
+    python munge_sumstats.py \
+    --sumstats /app/results/META_GWAS_sumstats/mullins2021_bip2/pgc-bip2021-BDII_clean.vcf.tsv \
+    --merge-alleles /app/results/META_GWAS_sumstats/w_hm3.snplist \
+    --a1 A1 \
+    --a2 A2 \
+    --snp ID \
+    --p PVAL \
+    --N-cas-col NCAS \
+    --N-con-col NCON \
+    --out /app/results/META_GWAS_sumstats/mullins2021_bip2/mullins2021_bip2_munged \
+    --chunksize 500000
+
+sudo docker run -it \
+    -v /volatile/home/jd276507/Documents/analysis/results:/app/results \
+    ldsc \
+    python munge_sumstats.py \
+    --sumstats /app/results/META_GWAS_sumstats/ptsd_trans_pgc_2024/trans_ptsd_pcs_v4_aug3_2021_clean.vcf \
+    --merge-alleles /app/results/META_GWAS_sumstats/w_hm3.snplist \
+    --a1 A1 \
+    --a2 A2 \
+    --snp ID \
+    --p P \
+    --N 550000 \
+    --out /app/results/META_GWAS_sumstats/ptsd_trans_pgc_2024/ptsd_trans_pgc_2024_munged \
+    --chunksize 500000
+
+# GENETIC CORRELATION
+
+sudo docker run -it \
+    -v /volatile/home/jd276507/Documents/analysis/results:/app/results \
+    ldsc \
+    python ldsc.py \
+    --rg /app/results/META_GWAS_sumstats/anx_cc_pgc_2016/anx_cc_pgc_2016_munged.sumstats.gz,/app/results/gwas/symptom_scores/br/CIDI_SF_BESPOKE_mca_pc_1_aligned_gwas/gwas_all_chr.mca_pc_1.glm.linear_munged.sumstats.gz \
+    --ref-ld-chr /app/results/META_GWAS_sumstats/eur_w_ld_chr/ \
+    --w-ld-chr /app/results/META_GWAS_sumstats/eur_w_ld_chr/ \
+    --out /app/results/META_GWAS_sumstats/anx_cc_pgc_2016/rg_anx_cc_pgc_2016_mca_pc_1
+
+sudo docker run -it \
+    -v /volatile/home/jd276507/Documents/analysis/results:/app/results \
+    ldsc \
+    python ldsc.py \
+    --rg /app/results/META_GWAS_sumstats/adhd_pgc_2022/adhd_pgc_2022_munged.sumstats.gz,/app/results/gwas/symptom_scores/br/CIDI_SF_BESPOKE_mca_pc_2_aligned_gwas/gwas_all_chr.mca_pc_2.glm.linear_munged.sumstats.gz \
+    --ref-ld-chr /app/results/META_GWAS_sumstats/eur_w_ld_chr/ \
+    --w-ld-chr /app/results/META_GWAS_sumstats/eur_w_ld_chr/ \
+    --out /app/results/META_GWAS_sumstats/adhd_pgc_2022/rg_adhd_pgc_2022_mca_pc_2
+    
+
+##########
+#  TGCC  #
+##########
+
+# MUNGE SUMSTATS
+
+pcocc-rs run ldsc \
+    -- python genetic_correlation/ldsc/munge_sumstats.py \
+    --sumstats $WORK/analysis/results/META_GWAS_sumstats/22564402/daner_bip_pgc3_nm_noukbiobank \
+    --merge-alleles $WORK/analysis/results/META_GWAS_sumstats/w_hm3.snplist \
+    --signed-sumstats OR,1 \
+    --a1 A1 \
+    --a2 A2 \
+    --p P \
+    --N-cas-col Nca \
+    --N-con-col Nco \
+    --out $WORK/analysis/results/META_GWAS_sumstats/22564402/daner_bip_pgc3_nm_noukbiobank_munged \
+    --chunksize 500000
+
+pcocc-rs run ldsc \
+    -- python genetic_correlation/ldsc/munge_sumstats.py \
+    --sumstats $WORK/analysis/results/META_GWAS_sumstats/14672085/daner_pgc_mdd_meta_w2_no23andMe_rmUKBB.gz \
+    --signed-sumstats OR,1 \
+    --a1 A1 \
+    --a2 A2 \
+    --p P \
+    --N-cas-col Nca \
+    --N-con-col Nco \
+    --out $WORK/analysis/results/META_GWAS_sumstats/14672085/daner_pgc_mdd_meta_w2_no23andMe_rmUKBB_munged \
+    --chunksize 500000
+
+pcocc-rs run ldsc \
+    -- python genetic_correlation/ldsc/munge_sumstats.py \
+    --sumstats $WORK/analysis/results/gwas/symptom_scores/br/CIDI_SF_BESPOKE_mca_pc_1_aligned_gwas/gwas_all_chr.mca_pc_1.glm.linear.gz \
+    --merge-alleles $WORK/analysis/results/META_GWAS_sumstats/w_hm3.snplist \
+    --a1 A1 \
+    --a2 REF \
+    --p P \
+    --out $WORK/analysis/results/gwas/symptom_scores/br/CIDI_SF_BESPOKE_mca_pc_1_aligned_gwas/gwas_all_chr.mca_pc_1.glm.linear_munged \
+    --chunksize 500000
+
+pcocc-rs run ldsc \
+    -- python genetic_correlation/ldsc/munge_sumstats.py \
+    --sumstats $WORK/analysis/results/gwas/symptom_scores/br/CIDI_SF_BESPOKE_mca_pc_2_aligned_gwas/gwas_all_chr.mca_pc_2.glm.linear.gz \
+    --signed-sumstats Z_FAKE \
+    --merge-alleles $WORK/analysis/results/META_GWAS_sumstats/w_hm3.snplist \
+    --a1 A1 \
+    --a2 REF \
+    --p P \
+    --out $WORK/analysis/results/gwas/symptom_scores/br/CIDI_SF_BESPOKE_mca_pc_2_aligned_gwas/gwas_all_chr.mca_pc_2.glm.linear_munged
+    --chunksize 500000
+
+pcocc-rs run ldsc \
+    -- python genetic_correlation/ldsc/munge_sumstats.py \
+    --sumstats $WORK/analysis/results/mostest/br_Schaefer100Tian_ovlp_F_tr_0.735_hvc_F_con_T_det_T_l_0.08_h_0.009_corr_covars_plus_rsp_T_pt_T_ncb_T/CIDI_SF_BESPOKE_mca_pc_1/mostest_all_chr.most_orig.sumstats.gz \
+    --merge-alleles $WORK/analysis/results/META_GWAS_sumstats/w_hm3.snplist \
+    --a1 A1 \
+    --a2 A2 \
+    --p PVAL \
+    --out $WORK/analysis/results/mostest/br_Schaefer100Tian_ovlp_F_tr_0.735_hvc_F_con_T_det_T_l_0.08_h_0.009_corr_covars_plus_rsp_T_pt_T_ncb_T/CIDI_SF_BESPOKE_mca_pc_1/mostest_all_chr.most_orig.sumstats_munged \
+    --chunksize 500000
+
+pcocc-rs run ldsc \
+    -- python genetic_correlation/ldsc/munge_sumstats.py \
+    --sumstats $WORK/analysis/results/mostest/br_Schaefer100Tian_ovlp_F_tr_0.735_hvc_F_con_T_det_T_l_0.08_h_0.009_corr_covars_plus_rsp_T_pt_T_ncb_T/CIDI_SF_BESPOKE_mca_pc_2/mostest_all_chr.most_orig.sumstats.gz \
+    --merge-alleles $WORK/analysis/results/META_GWAS_sumstats/w_hm3.snplist \
+    --a1 A1 \
+    --a2 A2 \
+    --p PVAL \
+    --out $WORK/analysis/results/mostest/br_Schaefer100Tian_ovlp_F_tr_0.735_hvc_F_con_T_det_T_l_0.08_h_0.009_corr_covars_plus_rsp_T_pt_T_ncb_T/CIDI_SF_BESPOKE_mca_pc_2/mostest_all_chr.most_orig.sumstats_munged \
+    --chunksize 500000
+
+pcocc-rs run ldsc \
+    -- python genetic_correlation/ldsc/munge_sumstats.py \
+    --sumstats $CCCSCRATCHDIR/META_GWAS_sumstats/pardinas2018_scz/CLOZUK_PGC2noclo.METAL.assoc.dosage.fix \
+    --merge-alleles $CCCSCRATCHDIR/META_GWAS_sumstats/w_hm3.snplist \
+    --signed-sumstats OR,1 \
+    --a1 A1 \
+    --a2 A2 \
+    --p P \
+    --N 35802 \
+    --out $CCCSCRATCHDIR/META_GWAS_sumstats/pardinas2018_scz/pardinas2018_scz_munged \
+    --chunksize 500000
+
+pcocc-rs run ldsc \
+    -- python genetic_correlation/ldsc/munge_sumstats.py \
+    --sumstats $CCCSCRATCHDIR/META_GWAS_sumstats/anx_cc_pgc_2016/anxiety.meta.full.cc.tbl.gz \
+    --merge-alleles $CCCSCRATCHDIR/META_GWAS_sumstats/w_hm3.snplist \
+    --a1 Allele1 \
+    --a2 Allele2 \
+    --p P \
+    --out $CCCSCRATCHDIR/META_GWAS_sumstats/anx_cc_pgc_2016/anx_cc_pgc_2016_munged \
+    --chunksize 500000
+
+# GENETIC CORRELATION
+
+pcocc-rs run ldsc \
+    -- python genetic_correlation/ldsc/ldsc.py \
+    --rg $WORK/analysis/results/META_GWAS_sumstats/22564402/daner_bip_pgc3_nm_noukbiobank_munged.sumstats.gz,$WORK/analysis/results/META_GWAS_sumstats/22564402/daner_bip_pgc3_nm_noukbiobank_munged.sumstats.gz \
+    --ref-ld-chr $WORK/analysis/results/META_GWAS_sumstats/eur_w_ld_chr/ \
+    --w-ld-chr $WORK/analysis/results/META_GWAS_sumstats/eur_w_ld_chr/ \
+    --out $WORK/analysis/results/META_GWAS_sumstats/22564402/daner_bip_pgc3_nm_noukbiobank_rg
+
+
+pcocc-rs run ldsc \
+    -- python genetic_correlation/ldsc/ldsc.py \
+    --rg $WORK/analysis/results/META_GWAS_sumstats/22564402/daner_bip_pgc3_nm_noukbiobank_munged.sumstats.gz,$WORK/analysis/results/gwas/symptom_scores/br/CIDI_SF_BESPOKE_mca_pc_1_aligned_gwas/gwas_all_chr.mca_pc_1.glm.linear_munged.sumstats.gz \
+    --ref-ld-chr $WORK/analysis/results/META_GWAS_sumstats/eur_w_ld_chr/ \
+    --w-ld-chr $WORK/analysis/results/META_GWAS_sumstats/eur_w_ld_chr/ \
+    --out $CCCSCRATCHDIR/genetic_correlation/rg_mullins_no_ukbb_mca_pc_1
+
+pcocc-rs run ldsc \
+    -- python genetic_correlation/ldsc/ldsc.py \
+    --rg $WORK/analysis/results/META_GWAS_sumstats/14672085/daner_pgc_mdd_meta_w2_no23andMe_rmUKBB_munged.sumstats.gz,$WORK/analysis/results/gwas/symptom_scores/br/CIDI_SF_BESPOKE_mca_pc_1_aligned_gwas/gwas_all_chr.mca_pc_1.glm.linear_munged.sumstats.gz \
+    --ref-ld-chr $WORK/analysis/results/META_GWAS_sumstats/eur_w_ld_chr/ \
+    --w-ld-chr $WORK/analysis/results/META_GWAS_sumstats/eur_w_ld_chr/ \
+    --out $CCCSCRATCHDIR/genetic_correlation/rg_wray_no_ukbb_mca_pc_1
+
+pcocc-rs run ldsc \
+    -- python genetic_correlation/ldsc/ldsc.py \
+    --rg $WORK/analysis/results/META_GWAS_sumstats/22564402/daner_bip_pgc3_nm_noukbiobank_munged.sumstats.gz,$WORK/analysis/results/gwas/symptom_scores/br/CIDI_SF_BESPOKE_mca_pc_2_aligned_gwas/gwas_all_chr.mca_pc_2.glm.linear_munged.sumstats.gz \
+    --ref-ld-chr $WORK/analysis/results/META_GWAS_sumstats/eur_w_ld_chr/ \
+    --w-ld-chr $WORK/analysis/results/META_GWAS_sumstats/eur_w_ld_chr/ \
+    --out $CCCSCRATCHDIR/genetic_correlation/rg_mullins_no_ukbb_mca_pc_2
+
+pcocc-rs run ldsc \
+    -- python genetic_correlation/ldsc/ldsc.py \
+    --rg $CCCSCRATCHDIR/META_GWAS_sumstats/grove2019_asd/grove2019_asd_munged.sumstats.gz,$WORK/analysis/results/gwas/symptom_scores/br/CIDI_SF_BESPOKE_mca_pc_2_aligned_gwas/gwas_all_chr.mca_pc_2.glm.linear_munged.sumstats.gz \
+    --ref-ld-chr $WORK/analysis/results/META_GWAS_sumstats/eur_w_ld_chr/ \
+    --w-ld-chr $WORK/analysis/results/META_GWAS_sumstats/eur_w_ld_chr/ \
+    --out $CCCSCRATCHDIR/genetic_correlation/rg_grove2019_asd_mca_pc_2

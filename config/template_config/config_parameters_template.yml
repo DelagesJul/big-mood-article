@@ -1,0 +1,206 @@
+---
+Analysis_name : BM_br_Sch200_hvc_T_con_T_det_f_low_N_h_N_corr
+
+IDs_selection :
+    include_british : true
+    include_non_british : false
+    cohort_name : 'mhq'
+    session : ses-2
+    random_selection : false  # true if we want to generate a random sample from a bigger one
+    random_files_number : 1000 # if using random_selection
+    random_seed : 123 # if using random_selection
+    chromosomes : &chr_list [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22] # select chromosomes to keep
+    covariates : true # if need to use covariates after (will tests for covariates selected on covariate part)
+    heritability : &heritability true
+    residualization : &residualization true
+    questionnaire_data : true
+
+Genetic_extraction :
+    geno : 0.05 # genotyping_rate
+    maf : 0.01 # minor_allele_frequency
+    hwe : 1.0e-6 # Hardy-Weinberg_equilibrium
+    chromosomes : *chr_list 
+    ref_mode : 'ref-first'
+
+fMRI :
+    atlas_name : 'Schaefer200'
+    sampling_period : 0.735
+    number_of_repetitions : 490
+    high_variance_confounds : True
+    par_confounds : True
+    detrend : false
+    low_pass :
+    high_pass :
+    allow_overlap : false
+    connectivity_measure : correlation
+    confounds : [
+        # "Volumetric scaling from T1 head image to standard space", # 25000
+        #"Volume of ventricular cerebrospinal fluid", # 25004
+        #"Volume of grey matter", # 25006
+        #"T2-FLAIR used (in addition to T1) to run FreeSurfer", # 26500
+        #"Increased search space in eddy current estimation used for dMRI", # 25921
+        #"Intensity scaling for T1", # 25925
+        #"Intensity scaling for T2_FLAIR", # 25926
+        #"Intensity scaling for SWI", # 25927
+        #"Intensity scaling for rfMRI", # 25929
+        #"Echo Time for rfMRI", # 25923
+        # "Scanner lateral (X) brain position", # 25756
+        # "Scanner transverse (Y) brain position", # 25757
+        # "Scanner longitudinal (Z) brain position", # 25758
+        # "Scanner table position", # 25759
+        #"Discrepancy between rfMRI brain image and T1 brain image", # 25739
+        # "Mean absolute head motion from rfMRI ", # 24438 (warning, there is a (useless) space at the end of the field name)
+        # "Median absolute head motion from rfMRI " # 24439 (warning, there is a (useless) space at the end of the field name)
+        # "Mean rfMRI head motion, averaged across space and time points", # 25741
+        # "Height", # 12144
+        # "Weight (pre-imaging)", # 12143
+        # "Body mass index (BMI)", # 21001
+        # "Heel bone mineral density (BMD)", # 3148
+    ]
+
+Covariates :
+    genetic_sex : false
+    age_ses2 : true
+    assessment_center : true
+    array : false
+    10_first_pcs_ukb : false
+
+FC_correlation :
+    covariates : [
+        # 'genetic_sex', 
+        'age_ses2', 
+        'assessment_center', 
+        # '10_first_pcs_ukb'
+        ]
+    resample : false
+    permutation_test : false
+
+Heritability : 
+    geno : 0.05 # genotyping_rate
+    maf : 0.01 # minor_allele_frequency
+    hwe : 1.0e-6 # Hardy-Weinberg_equilibrium 
+    vif : 10 # variance_inflation_factor
+    win_size : 50 # window_size
+    win_skip : 5 # window_skip
+    lim : 0.05 # significative_heritability_threshold
+
+Residualization :
+    heritability : *heritability
+    do_neurocombat : true
+
+mvGWAS :
+    residualization : *residualization
+    chromosomes : *chr_list
+    genetic_lim : 5.0e-8
+    genes_candidats_lim : 0.05 # divided by number of snp
+    stat : most_orig
+
+GWAS :
+    chromosomes : *chr_list
+    pheno_path : ['path', 'to', 'pheno.txt']
+
+GSMR :
+    gwas_thresh : 5e-8
+    pheno_dict : 
+        mca_pc1 : ['gwas', 'symptom_scores', 'CIDI_SF_BESPOKE_mca_pc_1_aligned_gwas', 'br', 'gwas_all_chr.mca_pc_1.gsmr.sumstats.gz']
+        wray2018_mdd : ['', 'wray2018_mdd', '.gz']
+        mullins2021_bip : ['', 'mullins2021_bip', '.gz']
+        pardinas2018_scz : ['', 'pardinas2018_scz', '.gz']
+        adhd_pgc_2022 : ['', 'adhd_pgc_2022', '.gz']
+        anx_cc_pgc_2016 : ['', 'anx_cc_pgc_2016', '.gz']
+        kunkle2019_alzheimer : ['', 'kunkle2019_alzheimer', '.gz']
+        grove2019_asd : ['', 'grove2019_asd', '.gz']
+
+
+SNP_filtration :
+    genes : [DNAH5, GRIK1, MMP7, CYFIP1, DYX1C1, MYO18B, NIPA1, NIPA2, TUBGCP5, DCDC2, ROBO1, BAZ1B, FZD9, LIMK1] # DYX1C1 is the ancient name for DNAAF4
+    imputed : false
+
+Questionnaire_data:
+    diagnostic_cols: [
+        #'Date of completing mental health questionnaire',
+        'Diagnoses - ICD10',
+        'Mental health problems ever diagnosed by a professional',
+        'Non-cancer illness code, self-reported',
+        'Treatment/medication code'
+    ]
+    questionnaire_cols : 
+        CIDI-SF : [
+            'Ever had prolonged feelings of sadness or depression', # 20446
+            'Ever had prolonged loss of interest in normal activities', # 20441
+            'Fraction of day affected during worst episode of depression', # 20436
+            'Feelings of tiredness during worst episode of depression', # 20449
+            'Did your sleep change?', # 20532
+            'Difficulty concentrating during worst depression', # 20435
+            'Feelings of worthlessness during worst period of depression', # 20450
+            'Thoughts of death during worst depression', # 20437
+            'Frequency of depressed days during worst episode of depression', # 20439
+            'Impact on normal roles during worst period of depression', # 20440
+            'Weight change during worst episode of depression', # 20536
+            ]
+        PHQ-9 : [
+            'Recent lack of interest or pleasure in doing things', # 20514
+            'Recent feelings of depression', # 20510
+            'Trouble falling or staying asleep, or sleeping too much', # 20517
+            'Recent feelings of tiredness or low energy', # 20519
+            'Recent poor appetite or overeating', # 20511
+            'Recent feelings of inadequacy', # 20507
+            'Recent trouble concentrating on things', # 20508
+            'Recent changes in speed/amount of moving or speaking', # 20518
+            'Recent thoughts of suicide or self-harm', # 20513
+        ]
+        Bespoke : [
+            'Ever had period of mania / excitability',
+            'Ever had period extreme irritability',
+            'Manifestations of mania or irritability', # Contains :
+                # I was more talkative than usual
+                # I was more restless than usual',
+                # My thoughts were racing',
+                # I needed less sleep than usual',
+                # I was more creative or had more ideas than usual',
+                # I was easily distracted',
+                # I was more confident than usual',
+                # I was more active than usual',
+            'Longest period of mania or irritability',
+            'Severity of problems due to mania or irritability'
+        ]
+    symptom_scores : [
+        'CIDI_SF_BESPOKE_mca_pc_1.tsv',
+        'CIDI_SF_BESPOKE_mca_pc_2.tsv',
+    ]
+    icd_10 : [ 
+        ['ICD_depression', ['F32', 'F33', 'F341']],
+        ['ICD_mania', ['F30']],
+        ['ICD_bipolar', ['F31', 'F340']],
+        ['ICD_anxiety', ['F411']],
+        ['ICD_schizophrenia', ['F20']],
+        ['ICD_schizoaffective', ['F25']],
+        ['ICD_dementia', ['F00']],
+        ['ICD_adhd', ['F909']],
+        ['ICD_asd', ['F84']]
+    ]
+    self_reported_MHQ : [
+        ['MHQ_depression', '11'],
+        ['MHQ_bipolar', '10'],
+        ['MHQ_anxiety','15'],
+        ['MHQ_schizophrenia', '2'],
+        ['MHQ_adhd', '18']
+    ]
+    self_reported_AC : [
+        ['AC_depression', '1286'],
+        ['AC_bipolar', '1291'],
+        ['AC_anxiety', '1287'],
+        ['AC_schizophrenia', '1289'],
+        ['AC_dementia', '1263']
+    ]
+    correlation_diagnosis_columns : [
+        # 'Medical record depressive disorder status',
+        'ICD_depression',
+        #'I48'
+    ]
+    matrix_corr_fc_phenotypes : [
+        'ICD_depression',
+        'CIDI_SF_BESPOKE_mca_pc_1',
+        'CIDI_SF_BESPOKE_mca_pc_2',
+    ]
+    network_type : 12

@@ -1,0 +1,72 @@
+---
+title: "Mixed-effect ML"
+output: html_document
+date: "2024-06-26"
+---
+
+```{r setup, include=FALSE}
+library("FactoMineR")
+library("dplyr")
+library("lme4")
+library("readr")
+library("tibble")
+```
+
+### Load the Data
+```{r}
+# Read the first TSV file
+fc <- read_tsv('/volatile/home/jd276507/Documents/analysis/results/FC/br_Schaefer200_ovlp_F_tr_0.735_hvc_T_con_T_det_F_l_None_h_None_corr/LH_Cont_Cing_1_LH_Cont_Par_1.phe')
+
+# Read the second TSV file with 'participant_id' as the row names
+data <- read_tsv('/volatile/home/jd276507/Documents/analysis/results/correlations_FC/br_Schaefer200_ovlp_F_tr_0.735_hvc_T_con_T_det_F_l_None_h_None_corr/association_fc_irt_scores_depression/covars_and_depression_irt_score.tsv')
+```
+
+### Process the data
+```{r}
+# Rename column 'IID' to 'participant_id'
+fc <- fc %>% rename(participant_id = IID)
+
+# Drop the 'FID' column
+fc <- fc %>% select(-FID)
+
+# Apply the arctanh transformation to the 'connectivity' column
+fc$connectivity <- atanh(fc$connectivity)
+
+# Combine 'data' and 'fc' with an inner join on row names
+data_irt <- inner_join(data, fc, by = "participant_id")
+
+# Convert 'Assessment_center' to string
+data_irt$Assessment_center <- as.character(data_irt$Assessment_center)
+
+# Filter out rows where 'Assessment_center' equals '11028.0'
+data_irt <- data_irt %>% filter(Assessment_center != '11028.0')
+
+# Ensure 'Assessment_center' is a string in 'data' and filter
+data <- data %>% mutate(Assessment_center = as.character(Assessment_center)) %>%
+  filter(Assessment_center != '11028.0')
+```
+
+### LM
+```{r}
+# Ensure Assessment_center is a factor (categorical)
+data_irt$Assessment_center <- as.factor(data_irt$Assessment_center)
+# Fit the mixed effects linear model
+model <- lm(connectivity ~ mania_irt_score + Age + I(Age^2) + Body_mass_index_BMI + Assessment_center, data = data_irt)
+
+# Print the summary of the model
+summary(model)
+```
+
+### Mixed-effect LM
+```{r}
+# Fit the mixed effects linear model
+mixed_model <- lmer(connectivity ~ mania_irt_score + Age + I(Age^2) + Body_mass_index_BMI + (1 | Assessment_center), data = data_irt)
+
+# Print the summary of the model
+summary(mixed_model)
+```
+
+```{r}
+fc_matrix <- read_tsv('/volatile/home/jd276507/TGCC_WORK/analysis/results/FC/br_Schaefer200_ovlp_F_tr_0.735_hvc_T_con_T_det_F_l_None_h_None_corr/fc_merged.tsv')
+```
+

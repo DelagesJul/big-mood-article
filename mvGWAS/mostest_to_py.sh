@@ -1,0 +1,2 @@
+python mvGWAS/mostest/process_results.py /neurospin/brainomics/23_UB_BigMood/analysis/BigMath_0/data/plink_extracted/chr21_imputed_rsfmri_g0.05_m0.01_hwe6.bim /neurospin/brainomics/23_UB_BigMood/analysis/BigMath_0/results/mostest/chromosome_21/mostest_chr21
+python mvGWAS/mostest/process_results_ext.py /neurospin/brainomics/23_UB_BigMood/analysis/BigMath_0/data/plink_extracted/chr21_imputed_rsfmri_g0.05_m0.01_hwe6.bim /neurospin/brainomics/23_UB_BigMood/analysis/BigMath_0/results/mostest/chromosome_21/mostest_chr21

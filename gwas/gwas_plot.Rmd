@@ -1,0 +1,149 @@
+---
+title: "GWAS"
+author: "Julien Delages"
+date: "2024-12-09"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+```{r}
+library('fastman')
+library('CMplot')
+#library('fastqq')
+library('glue') 
+```
+
+```{r}
+path_mos_1 <- "/volatile/home/jd276507/Documents/analysis/results/mostest/br_Schaefer100Tian_ovlp_F_tr_0.735_hvc_F_con_T_det_T_l_0.08_h_0.009_corr_covars_plus_rsp_T_pt_T_ncb_T/CIDI_SF_BESPOKE_mca_pc_1/mostest_all_chr.most_orig.sumstats.gz"
+df_mos_1 <- read.csv(gzfile(path_mos_1), header = TRUE, sep='\t')
+path_mos_2 <- "/volatile/home/jd276507/Documents/analysis/results/mostest/br_Schaefer100Tian_ovlp_F_tr_0.735_hvc_F_con_T_det_T_l_0.08_h_0.009_corr_covars_plus_rsp_T_pt_T_ncb_T/CIDI_SF_BESPOKE_mca_pc_2/mostest_all_chr.most_orig.sumstats.gz"
+df_mos_2 <- read.csv(gzfile(path_mos_2), header = TRUE, sep='\t')
+
+path_gwas_1 <- "/volatile/home/jd276507/Documents/analysis/results/gwas/symptom_scores/br/CIDI_SF_BESPOKE_mca_pc_1_aligned_gwas/gwas_all_chr.mca_pc_1.glm.linear.gz"
+path_gwas_2 <- "/volatile/home/jd276507/Documents/analysis/results/gwas/symptom_scores/br/CIDI_SF_BESPOKE_mca_pc_2_aligned_gwas/gwas_all_chr.mca_pc_2.glm.linear.gz"
+
+df <- read.csv(gzfile(path_gwas_1), header = TRUE, sep='\t')
+head(df)
+```
+
+
+```{r}
+min(df$PVAL)
+```
+
+### If Plink GWAS sumstats :
+```{r}
+fuma_name <- 'mca_pc1'
+out_path <- '/volatile/home/jd276507/Documents/analysis/results/FUMA/'
+
+colnames(df)[colnames(df) == "CHROM"]  <- "Chromosome"
+colnames(df)[colnames(df) == "POS"]   <- "Position"
+colnames(df)[colnames(df) == "ID"]  <- "SNP"
+colnames(df)[colnames(df) == "P"] <- "Pvalue"
+
+df_cm <- df[, c("SNP", "Chromosome", "Position", "Pvalue")]
+
+highlight_snps <- c("rs3807866", "rs3896224", "rs532036186", "rs7868483")
+highlight_genes <- c("TMEM106B", "SORCS3", "CRHR1/MAPT/KANSL1\nNSF/PLEKHM1", "9q.23")
+
+df_fast <- df_cm[df_cm$Pvalue < 1e-4, ]  # only top SNP
+CMplot(df_cm,
+       plot.type="m",           
+       col=c("blue2","red2"),   # alternating colors
+       LOG10=TRUE,              
+       band=0,
+       highlight=highlight_snps,  # one copy per trait
+       highlight.cex=1.2,
+       highlight.text=highlight_genes,
+       highlight.text.cex=2,
+       highlight.col="darkgreen",
+       threshold=c(5e-8),
+       threshold.col=c("red"),
+       axis.cex=1.8,
+       lab.cex=2,
+       cex=c(0.5,0.5,1),
+       signal.cex=c(0.5,0.5,1),
+       width=40,height=5,
+       file.output=TRUE,
+       file.name=glue('cm_manhattanplot_{fuma_name}'))
+
+CMplot(df_cm,
+       plot.type="q",
+       axis.cex=1.4,
+       lab.cex=2,
+       file.output=TRUE,
+       file.name=glue('cm_qqplot_{fuma_name}'))
+```
+
+### If MOSTest sumstats :
+```{r}
+fuma_name <- 'sv_mca_pc_1_2'
+out_path <- '/volatile/home/jd276507/Documents/analysis/results/FUMA/'
+
+colnames(df_mos_1)[colnames(df_mos_1) == "CHR"]  <- "Chromosome"
+colnames(df_mos_1)[colnames(df_mos_1) == "BP"]   <- "Position"
+colnames(df_mos_1)[colnames(df_mos_1) == "SNP"]  <- "SNP"
+#colnames(df_mos_1)[colnames(df_mos_1) == "PVAL"] <- "Pvalue"
+colnames(df_mos_1)[colnames(df_mos_1) == "PVAL"] <- "Trait1"
+
+#df_mos_1 <- df_mos_1[, c("SNP", "Chromosome", "Position", "Pvalue")]
+df_mos_1 <- df_mos_1[, c("SNP", "Chromosome", "Position", "Trait1")]
+
+colnames(df_mos_2)[colnames(df_mos_2) == "CHR"]  <- "Chromosome"
+colnames(df_mos_2)[colnames(df_mos_2) == "BP"]   <- "Position"
+colnames(df_mos_2)[colnames(df_mos_2) == "SNP"]  <- "SNP"
+#colnames(df_mos_2)[colnames(df_mos_2) == "PVAL"] <- "Pvalue"
+colnames(df_mos_2)[colnames(df_mos_2) == "PVAL"] <- "Trait2"
+
+#df_mos_2 <- df_mos_2[, c("SNP", "Chromosome", "Position", "Pvalue")]
+df_mos_2 <- df_mos_2[, c("SNP", "Chromosome", "Position", "Trait2")]
+
+df_merge <- Reduce(function(x, y) merge(x, y, by=c("SNP","Chromosome","Position")), list(df_mos_1, df_mos_2))
+
+highlight_snps <- c("rs62055888","rs55923251","rs74826997","rs7652808","rs60758951","rs12218858","rs74826997","rs710119","rs7575465","rs6658111","rs2717066","rs7917322")
+highlight_genes <- c("CRHR1/MAPT/KANSL1/NSF/PLEKHM1","MCTP1","DAAM1","CADM2","FOXN2","LHPP","RTN1","GRAMD4","SNX17","TAL1","VRK2","STK32C/PWWP2B")
+
+#highlight_snps <- rep(list(highlight_snps), ncol(df_fast)-3)
+#highlight_genes <- rep(list(highlight_genes), ncol(df_fast)-3)
+#highligt_col <- rep(list("darkgreen"), ncol(df_fast)-3)
+
+colnames(df_merge)[colnames(df_merge) == "Trait1"] <- "MOSTest SV - MCA PC1"
+colnames(df_merge)[colnames(df_merge) == "Trait2"] <- "MOSTest SV - MCA PC2"
+
+df_fast <- df_merge[df_merge['MOSTest SV - MCA PC1'] < 1e-3, ]  # only top SNP
+
+CMplot(df_merge,
+       plot.type="m",           
+       col=c("purple4","deepskyblue3"),   # alternating colors
+       LOG10=TRUE,
+       multraits=TRUE,
+       legend.cex=2,
+       band=0,
+       #highlight=highlight_snps,  # one copy per trait
+       highlight.cex=1.2,
+       #highlight.text=highlight_genes,
+       highlight.text.cex=2,
+       highlight.col="darkgreen",
+       threshold=c(5e-8),
+       threshold.col=c("red"),
+       axis.cex=1.4,
+       lab.cex=2,
+       cex=c(0.5,0.5,1),
+       signal.cex=c(0.5,0.5,1),
+       width=35,height=10,
+       dpi=600,
+       file="png",
+       file.output=TRUE,
+       file.name=glue('cm_manhattanplot_{fuma_name}'))
+
+CMplot(df_fast,
+       plot.type="q",
+       axis.cex=1.4,
+       lab.cex=2,
+       file.output=TRUE,
+       file.name=glue('cm_qqplot_{fuma_name}'))
+```
+
