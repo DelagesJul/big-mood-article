@@ -1,5 +1,5 @@
 # big-mood-article
-This repository contains the script for the following article: Neuro-genetic correlates of mood dysregulation in the general population.
+This repository contains the script for the following article: Neurogenetic architecture of dimensional mood dysregulation in the general population.
 
 Authors: J. Delages, U. Boureau, C. Laidi, B. Cogneau, N. Neu, V. Frouin, A. Grigis, S. Jamain, E. Duchesnay, P. Favre, C. Philippe
 
